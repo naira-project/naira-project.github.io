@@ -1,6 +1,6 @@
 # Plugins
 
-Plugins connect external systems to the catalog. Each one runs as a sidecar next to the catalog, reads from its system and reports nodes and relations. This page gives an overview of the plugins that ship with Naira. The detailed documentation of each plugin, including every environment variable, is the README in its source directory under [`plugins/cmd`](https://github.com/naira-project/naira/tree/main/plugins/cmd).
+Plugins connect external systems to the catalog. Each one runs as a sidecar next to the catalog, reads from its system and reports nodes and relations. This page gives an overview of the official plugins, which are maintained by the Naira maintainers and ship with Naira. Plugins maintained by others are listed in the [community plugins index](/documentation/community-plugins). The detailed documentation of each plugin, including every environment variable, is the README in its source directory under [`plugins/cmd`](https://github.com/naira-project/naira/tree/main/plugins/cmd).
 
 ## Available plugins
 
@@ -15,7 +15,7 @@ Plugins connect external systems to the catalog. Each one runs as a sidecar next
 | [depl_uses_litellm](https://github.com/naira-project/naira/tree/main/plugins/cmd/depl_uses_litellm) | The Kubernetes API and LiteLLM | Which deployments use which LiteLLM models, found by matching API keys in Secrets | Available, off by default (reads Secrets cluster-wide) |
 | [github](https://github.com/naira-project/naira/tree/main/plugins/cmd/github) | GitHub | Repositories that provably built the images running in the cluster, with CODEOWNERS ownership, linked to their deployments | Available, off by default (needs a token) |
 | [tech_radar](https://github.com/naira-project/naira/tree/main/plugins/cmd/tech_radar) | A mounted YAML file | The Tech Radar and its entries | Available, off by default (needs the file) |
-| [bedrock](https://github.com/naira-project/naira/tree/main/plugins/cmd/bedrock) | AWS Bedrock and CloudWatch | Foundation models and, per region with traffic, their inference endpoints with usage and health | Not yet in the chart |
+| [bedrock](https://github.com/naira-project/naira/tree/main/plugins/cmd/bedrock) | AWS Bedrock and CloudWatch | Foundation models and, per region with traffic, their inference endpoints with usage and health | Available, off by default (needs AWS credentials) |
 | [openai_api_models](https://github.com/naira-project/naira/tree/main/plugins/cmd/openai_api_models) | Any OpenAI API compatible `/v1/models` endpoint | Models | Not yet in the chart |
 | [thalamus](https://github.com/naira-project/naira/tree/main/plugins/cmd/thalamus), [depl_uses_thalamus](https://github.com/naira-project/naira/tree/main/plugins/cmd/depl_uses_thalamus) | The Thalamus serving operator | Models served by Thalamus and the deployments using them | Not yet in the chart, experimental third-party contribution |
 
@@ -38,4 +38,4 @@ Every plugin binary can run outside the catalog, which helps when developing or 
 
 ## Contributing a plugin
 
-Plugins are the main extension point of Naira, and new ones are welcome. [Writing a Plugin](/documentation/plugin-authoring) walks through the contract and the project conventions. The longer-term model for distributing plugins maintained outside the core team is discussed in [RFC-010](https://github.com/naira-project/architecture/blob/main/rfc/rfc-010-plugin-ecosystem.md).
+Plugins are the main extension point of Naira, and new ones are welcome. [Writing a Plugin](/documentation/plugin-authoring) walks through the contract and the project conventions. A plugin you build and maintain yourself lives in your own repository and is listed in the [community-plugins](https://github.com/naira-project/community-plugins) index. [Community Plugins](/documentation/community-plugins) explains the tiers, the manifest and how to publish.

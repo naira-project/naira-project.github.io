@@ -117,6 +117,7 @@ export default withMermaid({
           items: [
             { text: "Plugins", link: "/documentation/plugins" },
             { text: "Writing a Plugin", link: "/documentation/plugin-authoring" },
+            { text: "Community Plugins", link: "/documentation/community-plugins" },
           ],
         },
         {

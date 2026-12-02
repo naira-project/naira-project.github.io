@@ -7,6 +7,7 @@ Naira is developed in the open and welcomes contributions: bug reports, feature 
 | Repository | Content |
 | --- | --- |
 | [naira](https://github.com/naira-project/naira) | The catalog, the plugins, the UI, the portal, the Helm chart and the Tiltfile |
+| [community-plugins](https://github.com/naira-project/community-plugins) | The index of plugins maintained outside the core team: one manifest per plugin, the manifest schema and the template |
 | [architecture](https://github.com/naira-project/architecture) | RFCs, ADRs and DDRs: proposals and decisions about how Naira is built |
 | [test-dependencies](https://github.com/naira-project/test-dependencies) | The Helm chart with the sample systems used for development and testing |
 | [naira-project.github.io](https://github.com/naira-project/naira-project.github.io) | This website and documentation |
@@ -16,7 +17,7 @@ Naira is developed in the open and welcomes contributions: bug reports, feature 
 - Report [bugs](https://github.com/naira-project/naira/issues/new/choose) with enough context to reproduce them.
 - Suggest features and discuss ideas in [GitHub Discussions](https://github.com/naira-project/naira/discussions) or as an issue.
 - Pick up an [open issue](https://github.com/naira-project/naira/issues). Comment on it first so nobody works on the same thing twice.
-- Write a [plugin](/documentation/plugin-authoring) for a system you use.
+- Write a [plugin](/documentation/plugin-authoring) for a system you use and list it in the [community plugins index](/documentation/community-plugins).
 - Improve this documentation. Every page has an edit link at the bottom.
 
 Before implementing a larger change, open an issue describing the problem. The maintainers review it and assign it to you if it fits. Larger design changes start as an RFC in the architecture repository.

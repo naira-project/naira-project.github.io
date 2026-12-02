@@ -96,4 +96,6 @@ A plugin's README is generated from the godoc comment on its `main` package with
 
 ## Where plugins live
 
-Today all plugins are in the main repository under `plugins/cmd`. Contributions follow the usual [contribution process](/documentation/contribute). How plugins maintained by third parties will be distributed and listed is the topic of [RFC-010](https://github.com/naira-project/architecture/blob/main/rfc/rfc-010-plugin-ecosystem.md).
+Official plugins, maintained by the Naira maintainers, live in the main repository under `plugins/cmd` and follow the usual [contribution process](/documentation/contribute).
+
+A plugin you maintain yourself lives in your own repository and registry. You list it in the [community-plugins](https://github.com/naira-project/community-plugins) index with a `naira-plugin.yaml` manifest that points to the image by digest. [Community Plugins](/documentation/community-plugins) describes the requirements and the pull request. The model behind the index is [RFC-010](https://github.com/naira-project/architecture/blob/main/rfc/rfc-010-plugin-ecosystem.md).

@@ -34,7 +34,7 @@ The catalog is the foundation. On top of it, Naira aims to provide:
 
 - **Orchestrated platform workflows.** Golden path templates and reusable application templates that accelerate delivery while keeping teams consistent.
 - **Reliability and governance.** AI-native observability covering inference latency, model performance trends, token usage and cost, and fine-grained access control with a full audit trail.
-- **A plugin ecosystem.** A place where vendors and communities publish and maintain plugins for their tools, with clear expectations for metadata, lifecycle, ownership and trust.
+- **A plugin ecosystem.** A place where vendors and communities publish and maintain plugins for their tools, with clear expectations for metadata, lifecycle, ownership and trust. The [community plugins index](/documentation/community-plugins) is the first step.
 - **Documentation in context.** Model cards, dataset cards, READMEs and runbooks shown next to the assets they describe.
 
 Proposals and decisions for these topics live in the [architecture repository](https://github.com/naira-project/architecture) as RFCs, ADRs and DDRs.
