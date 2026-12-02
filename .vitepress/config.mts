@@ -122,9 +122,7 @@ export default withMermaid({
         },
         {
           text: "Operating Naira",
-          items: [
-            { text: "Deployment", link: "/documentation/deployment" },
-          ],
+          items: [{ text: "Deployment", link: "/documentation/deployment" }],
         },
         {
           text: "Project",
