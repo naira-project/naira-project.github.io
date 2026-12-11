@@ -4,20 +4,20 @@ Plugins connect external systems to the catalog. Each one runs as a sidecar next
 
 ## Available plugins
 
-| Plugin | Reads from | Emits | In the Helm chart |
-| --- | --- | --- | --- |
-| [litellm](https://github.com/naira-project/naira/tree/main/plugins/cmd/litellm) | A LiteLLM gateway | Models, the inference endpoints serving them with usage metrics, MCP servers proxied by LiteLLM | Enabled by default |
-| [mlflow](https://github.com/naira-project/naira/tree/main/plugins/cmd/mlflow) | An MLflow tracking server | Registered models and datasets | Enabled by default |
-| [openmetadata](https://github.com/naira-project/naira/tree/main/plugins/cmd/openmetadata) | An OpenMetadata instance | Datasets | Enabled by default |
-| [mcp_servers](https://github.com/naira-project/naira/tree/main/plugins/cmd/mcp_servers) | MCP servers addressed directly | MCP servers and the tools they expose | Enabled by default |
-| [depl_calls_svc](https://github.com/naira-project/naira/tree/main/plugins/cmd/depl_calls_svc) | The Kubernetes API | Deployments, Services and which deployment calls which service, found by scanning environment variables for service hostnames | Enabled by default |
-| [fluxcd](https://github.com/naira-project/naira/tree/main/plugins/cmd/fluxcd) | The Kubernetes API | FluxCD Kustomizations, HelmReleases and GitRepositories, the Deployments they manage and the GitHub repositories they reference | Enabled by default |
-| [depl_uses_litellm](https://github.com/naira-project/naira/tree/main/plugins/cmd/depl_uses_litellm) | The Kubernetes API and LiteLLM | Which deployments use which LiteLLM models, found by matching API keys in Secrets | Available, off by default (reads Secrets cluster-wide) |
-| [github](https://github.com/naira-project/naira/tree/main/plugins/cmd/github) | GitHub | Repositories that provably built the images running in the cluster, with CODEOWNERS ownership, linked to their deployments | Available, off by default (needs a token) |
-| [tech_radar](https://github.com/naira-project/naira/tree/main/plugins/cmd/tech_radar) | A mounted YAML file | The Tech Radar and its entries | Available, off by default (needs the file) |
+| Plugin | Reads from | Emits | 
+| --- | --- | --- |
+| [litellm](https://github.com/naira-project/naira/tree/main/plugins/cmd/litellm) | A LiteLLM gateway | Models, the inference endpoints serving them with usage metrics, MCP servers proxied by LiteLLM | 
+| [mlflow](https://github.com/naira-project/naira/tree/main/plugins/cmd/mlflow) | An MLflow tracking server | Registered models and datasets |
+| [openmetadata](https://github.com/naira-project/naira/tree/main/plugins/cmd/openmetadata) | An OpenMetadata instance | Datasets | 
+| [mcp_servers](https://github.com/naira-project/naira/tree/main/plugins/cmd/mcp_servers) | MCP servers addressed directly | MCP servers and the tools they expose |
+| [depl_calls_svc](https://github.com/naira-project/naira/tree/main/plugins/cmd/depl_calls_svc) | The Kubernetes API | Deployments, Services and which deployment calls which service, found by scanning environment variables for service hostnames |
+| [fluxcd](https://github.com/naira-project/naira/tree/main/plugins/cmd/fluxcd) | The Kubernetes API | FluxCD Kustomizations, HelmReleases and GitRepositories, the Deployments they manage and the GitHub repositories they reference |
+| [depl_uses_litellm](https://github.com/naira-project/naira/tree/main/plugins/cmd/depl_uses_litellm) | The Kubernetes API and LiteLLM | Which deployments use which LiteLLM models, found by matching API keys in Secrets |
+| [github](https://github.com/naira-project/naira/tree/main/plugins/cmd/github) | GitHub | Repositories that provably built the images running in the cluster, with CODEOWNERS ownership, linked to their deployments |
+| [tech_radar](https://github.com/naira-project/naira/tree/main/plugins/cmd/tech_radar) | A mounted YAML file | The Tech Radar and its entries | 
 | [bedrock](https://github.com/naira-project/naira/tree/main/plugins/cmd/bedrock) | AWS Bedrock and CloudWatch | Foundation models and, per region with traffic, their inference endpoints with usage and health | Available, off by default (needs AWS credentials) |
-| [openai_api_models](https://github.com/naira-project/naira/tree/main/plugins/cmd/openai_api_models) | Any OpenAI API compatible `/v1/models` endpoint | Models | Not yet in the chart |
-| [thalamus](https://github.com/naira-project/naira/tree/main/plugins/cmd/thalamus), [depl_uses_thalamus](https://github.com/naira-project/naira/tree/main/plugins/cmd/depl_uses_thalamus) | The Thalamus serving operator | Models served by Thalamus and the deployments using them | Not yet in the chart, experimental third-party contribution |
+| [openai_api_models](https://github.com/naira-project/naira/tree/main/plugins/cmd/openai_api_models) | Any OpenAI API compatible `/v1/models` endpoint | Models | 
+| [thalamus](https://github.com/naira-project/naira/tree/main/plugins/cmd/thalamus), [depl_uses_thalamus](https://github.com/naira-project/naira/tree/main/plugins/cmd/depl_uses_thalamus) | The Thalamus serving operator | Models served by Thalamus and the deployments using them | 
 
 Plugin names in the chart use hyphens (`depl-calls-svc`), source directories use underscores (`depl_calls_svc`).
 

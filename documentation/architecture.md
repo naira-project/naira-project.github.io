@@ -2,39 +2,9 @@
 
 Naira consists of a catalog service, a set of plugins running next to it, a UI and a portal shell. Authentication is delegated to Keycloak. All of it is installed with one Helm chart into a Kubernetes cluster, next to the systems the plugins read from.
 
-```mermaid
-flowchart LR
-    subgraph sources["External systems"]
-        LT["LiteLLM"]
-        ML["MLflow"]
-        OM["OpenMetadata"]
-        K8S["Kubernetes API"]
-        GH["GitHub"]
-        MCP["MCP servers"]
-    end
-
-    subgraph pod["Catalog pod"]
-        direction TB
-        CAT["Catalog service<br/>HTTP API, scheduler, store"]
-        P1["plugin sidecar"]
-        P2["plugin sidecar"]
-        P3["plugin sidecar"]
-        CAT -- "gRPC Collect" --> P1
-        CAT -- "gRPC Collect" --> P2
-        CAT -- "gRPC Collect" --> P3
-    end
-
-    sources --> P1 & P2 & P3
-
-    UI["UI<br/>React"] -- "/v1/*" --> CAT
-    PORTAL["Portal<br/>OpenMFP"] --> UI
-    KC["Keycloak"] -. "OIDC login,<br/>token verification" .-> PORTAL & CAT
-    PROM["Prometheus"] -- "/prometheus/*" --> UI
-```
-
 ## Catalog service
 
-The catalog is a Go service with a Chi HTTP router. It owns the graph of nodes and relations, exposes it through the [Catalog API](/documentation/api) and manages the plugins:
+The catalog is a Go service with a HTTP router. It owns the graph of nodes and relations, exposes it through the [Catalog API](/documentation/api) and manages the plugins:
 
 - At startup it reads a plugin configuration file that lists every plugin with its gRPC address and an optional cron schedule, connects to each plugin and exits if one is unreachable.
 - A scheduler triggers plugin runs according to their cron expressions. Runs can also be started from the API and the portal.
@@ -66,6 +36,8 @@ Metric panels on inference endpoint pages are built with [Perses](https://perses
 Keycloak is the identity provider. The portal performs the OIDC login and holds the session. The UI passes the user's access token on every request to the catalog and to the Prometheus proxy. The catalog validates tokens with Keycloak and rejects anything else.
 
 Keycloak itself is not part of the Naira chart. In the local environment it comes from the test-dependencies chart, with a `naira` realm, a `naira-portal` client and a test user.
+
+> However, we are open for any other identity provider too, and welcome every contribution to it.
 
 ## Deployment layout
 
