@@ -34,7 +34,7 @@ flowchart LR
 
 ## Catalog service
 
-The catalog is a Go service with a Chi HTTP router. It owns the graph of nodes and relations, exposes it through the [Catalog API](/documentation/api) and manages the plugins:
+The catalog is a Go service with a HTTP router. It owns the graph of nodes and relations, exposes it through the [Catalog API](/documentation/api) and manages the plugins:
 
 - At startup it reads a plugin configuration file that lists every plugin with its gRPC address and an optional cron schedule, connects to each plugin and exits if one is unreachable.
 - A scheduler triggers plugin runs according to their cron expressions. Runs can also be started from the API and the portal.
