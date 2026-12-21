@@ -18,7 +18,7 @@ The catalog stores what plugins discover as a graph of **nodes** connected by **
 
 ## Data source
 
-The graph is built from [`plugin-graph.yaml`](https://github.com/naira-project/naira/blob/main/plugins/plugin-graph.yaml), and is fetched when this site is built. To add a plugin or a kind, update that file.
+The graph is built from the `naira-plugin.yaml` manifests in [`naira-project/community-plugins`](https://github.com/naira-project/community-plugins/tree/main/plugins) (`plugins/io.github.naira-project.*`), and is fetched when this site is built. Each manifest declares the node kinds and relations it collects under `spec.collects`. To add a plugin or a kind, add or update a manifest in that repository.
 
 ## Related sources
 
