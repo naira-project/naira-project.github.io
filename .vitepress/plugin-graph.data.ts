@@ -3,8 +3,7 @@ import { parse } from "yaml";
 import type { PluginGraphDocument, RawPlugin } from "./theme/components/schema-explorer/types";
 
 const REPO = "naira-project/community-plugins";
-// Override to build against another branch, tag or commit (e.g. before a plugin PR is merged).
-const REF = process.env.PLUGIN_INDEX_REF || "main";
+const REF = "main";
 const NAME_PREFIX = "io.github.naira-project.";
 const MANIFEST = /^plugins\/(io\.github\.naira-project\.[^/]+)\/naira-plugin\.yaml$/;
 
@@ -145,9 +144,7 @@ export default defineLoader({
   async load() {
     const api = `https://api.github.com/repos/${REPO}`;
     // Resolve the ref once so every manifest comes from the same commit.
-    const { sha } = (await (await get(`${api}/commits/${encodeURIComponent(REF)}`)).json()) as {
-      sha: string;
-    };
+    const { sha } = (await (await get(`${api}/commits/${REF}`)).json()) as { sha: string };
     const { tree, truncated } = (await (
       await get(`${api}/git/trees/${sha}?recursive=1`)
     ).json()) as { tree: { path: string }[]; truncated: boolean };
