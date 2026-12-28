@@ -11,20 +11,21 @@ const pluginGroupLabels: Record<string, string> = {
   governance: "Governance",
 };
 
+// Keys are plugin IDs: the community-plugins `metadata.name` without the
+// `io.github.naira-project.` prefix.
 export const pluginPresentation: Record<string, PluginPresentation> = {
-  argocd: { short: "ARG", group: "software" },
   bedrock: { short: "BED", group: "models" },
-  depl_calls_svc: { short: "DCS", group: "software" },
-  depl_uses_litellm: { short: "DUL", group: "software" },
-  depl_uses_thalamus: { short: "DUT", group: "software" },
+  "depl-calls-svc": { short: "DCS", group: "software" },
+  "depl-uses-litellm": { short: "DUL", group: "software" },
+  "depl-uses-thalamus": { short: "DUT", group: "software" },
   fluxcd: { short: "FLX", group: "software" },
   github: { short: "GHB", group: "software" },
   litellm: { short: "LIT", group: "models" },
-  mcp_servers: { short: "MCP", group: "mcp" },
+  "mcp-servers": { short: "MCP", group: "mcp" },
   mlflow: { short: "MLF", group: "models" },
-  openai_api_models: { short: "OAI", group: "models" },
+  "openai-api-models": { short: "OAI", group: "models" },
   openmetadata: { short: "OMD", group: "data" },
-  tech_radar: { short: "TCR", group: "governance" },
+  "tech-radar": { short: "TCR", group: "governance" },
   thalamus: { short: "THA", group: "models" },
 };
 

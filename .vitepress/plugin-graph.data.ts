@@ -1,101 +1,90 @@
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { defineLoader } from "vitepress";
 import { parse } from "yaml";
-import type { PluginGraphDocument } from "./theme/components/schema-explorer/types";
+import type { PluginGraphDocument, RawPlugin } from "./theme/components/schema-explorer/types";
 
-const PLUGIN_GRAPH_URL =
-  "https://raw.githubusercontent.com/naira-project/naira/main/plugins/plugin-graph.yaml";
+const REPO_URL = "https://github.com/naira-project/community-plugins.git";
+// Only plugins in the naira-project namespace are shown, regardless of their tier.
+const NAME_PREFIX = "io.github.naira-project.";
 
 // VitePress generates the named `data` export for client imports of data loaders.
 export declare const data: PluginGraphDocument;
 
-function validatePluginGraph(value: unknown): PluginGraphDocument {
+const isString = (value: unknown) => typeof value === "string";
+
+/** Converts a manifest into a graph entry. `spec.collects` is optional. */
+function parseManifest(source: string, directory: string): RawPlugin {
+  const { spec } = parse(source) ?? {};
+  const label = spec?.displayName;
+  const { nodes, relations } = spec?.collects ?? { nodes: [], relations: [] };
+
+  if (!isString(label)) {
+    throw new Error("spec.displayName must be a string.");
+  }
+  if (!Array.isArray(nodes) || !nodes.every(isString)) {
+    throw new Error("spec.collects.nodes must be a list of strings.");
+  }
   if (
-    !value ||
-    typeof value !== "object" ||
-    !Array.isArray((value as { plugins?: unknown }).plugins)
+    !Array.isArray(relations) ||
+    !relations.every((r) => [r?.kind, r?.from, r?.to].every(isString))
   ) {
-    throw new Error("Expected plugin graph YAML to contain a plugins array.");
+    throw new Error("spec.collects.relations must be a list of {kind, from, to}.");
   }
 
-  const plugins = (value as { plugins: unknown[] }).plugins;
-  const seenIds = new Set<string>();
-  for (const [index, entry] of plugins.entries()) {
-    if (!entry || typeof entry !== "object") {
-      throw new Error(`Plugin graph entry ${index + 1} must be an object.`);
+  return { plugin: directory.slice(NAME_PREFIX.length), label, nodes, relations };
+}
+
+function readPlugin(pluginsDir: string, directory: string): RawPlugin {
+  try {
+    const source = readFileSync(join(pluginsDir, directory, "naira-plugin.yaml"), "utf8");
+    return parseManifest(source, directory);
+  } catch (error) {
+    const { message } = error as Error;
+    throw new Error(`Invalid plugin ${directory}: ${message}`, { cause: error });
+  }
+}
+
+/** Shallow-clones the repository into a temporary directory and reads all manifests. */
+function readPlugins(): RawPlugin[] {
+  const checkout = mkdtempSync(join(tmpdir(), "community-plugins-"));
+  try {
+    execFileSync("git", ["clone", "--quiet", "--depth=1", REPO_URL, checkout], { timeout: 60_000 });
+    const pluginsDir = join(checkout, "plugins");
+    const plugins = readdirSync(pluginsDir)
+      .filter((directory) => directory.startsWith(NAME_PREFIX))
+      .sort()
+      .map((directory) => readPlugin(pluginsDir, directory));
+    if (plugins.length === 0) {
+      throw new Error(`No plugins found in ${REPO_URL}.`);
     }
-    const plugin = entry as Record<string, unknown>;
-    if (typeof plugin.plugin !== "string" || !plugin.plugin.trim()) {
-      throw new Error(`Plugin graph entry ${index + 1} must have a plugin ID.`);
-    }
-    if (seenIds.has(plugin.plugin)) {
-      throw new Error(`Duplicate plugin ID "${plugin.plugin}".`);
-    }
-    seenIds.add(plugin.plugin);
-    if (!Array.isArray(plugin.nodes) || !plugin.nodes.every((node) => typeof node === "string")) {
-      throw new Error(`Plugin graph entry "${plugin.plugin}" must have a string nodes array.`);
-    }
-    if (!Array.isArray(plugin.relations)) {
-      throw new Error(`Plugin graph entry "${plugin.plugin}" must have a relations array.`);
-    }
-    for (const [relationIndex, relation] of (plugin.relations as unknown[]).entries()) {
-      if (!relation || typeof relation !== "object") {
+    return plugins;
+  } finally {
+    rmSync(checkout, { recursive: true, force: true });
+  }
+}
+
+/** A relation may use a node kind declared by another plugin, but not an unknown one. */
+function assertRelationEndsDeclared(plugins: RawPlugin[]): void {
+  const declared = new Set(plugins.flatMap(({ nodes }) => nodes));
+  for (const { plugin, relations } of plugins) {
+    for (const { kind, from, to } of relations) {
+      const unknown = [from, to].find((end) => !declared.has(end));
+      if (unknown !== undefined) {
         throw new Error(
-          `Relation ${relationIndex + 1} in plugin "${plugin.plugin}" must define kind, from, and to.`,
+          `Relation "${kind}" in "${plugin}" references undeclared node kind "${unknown}".`,
         );
       }
-      const candidate = relation as Record<string, unknown>;
-      if (
-        typeof candidate.kind !== "string" ||
-        typeof candidate.from !== "string" ||
-        typeof candidate.to !== "string"
-      ) {
-        throw new Error(
-          `Relation ${relationIndex + 1} in plugin "${plugin.plugin}" must define kind, from, and to.`,
-        );
-      }
     }
   }
-
-  const declared = new Set(plugins.flatMap((entry) => (entry as { nodes: string[] }).nodes));
-  for (const entry of plugins as PluginGraphDocument["plugins"]) {
-    for (const relation of entry.relations) {
-      for (const end of [relation.from, relation.to]) {
-        if (!declared.has(end)) {
-          throw new Error(
-            `Relation "${relation.kind}" in "${entry.plugin}" references undeclared node kind "${end}".`,
-          );
-        }
-      }
-    }
-  }
-
-  return value as PluginGraphDocument;
 }
 
 export default defineLoader({
-  async load() {
-    let response: Response;
-    try {
-      response = await fetch(PLUGIN_GRAPH_URL, { signal: AbortSignal.timeout(15_000) });
-    } catch (error) {
-      throw new Error(`Unable to fetch plugin graph from ${PLUGIN_GRAPH_URL}.`, { cause: error });
-    }
-    if (!response.ok) {
-      throw new Error(
-        `Unable to fetch plugin graph from ${PLUGIN_GRAPH_URL}: HTTP ${response.status} ${response.statusText}`,
-      );
-    }
-
-    const source = await response.text();
-    let parsed: unknown;
-    try {
-      parsed = parse(source);
-    } catch (error) {
-      throw new Error(`Unable to parse plugin graph YAML from ${PLUGIN_GRAPH_URL}.`, {
-        cause: error,
-      });
-    }
-
-    return validatePluginGraph(parsed);
+  load(): PluginGraphDocument {
+    const plugins = readPlugins();
+    assertRelationEndsDeclared(plugins);
+    return { plugins };
   },
 });

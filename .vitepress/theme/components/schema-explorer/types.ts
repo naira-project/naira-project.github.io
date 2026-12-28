@@ -1,5 +1,10 @@
 export type RawRelation = { kind: string; from: string; to: string };
-export type RawPlugin = { plugin: string; nodes: string[]; relations: RawRelation[] };
+export type RawPlugin = {
+  plugin: string;
+  label: string;
+  nodes: string[];
+  relations: RawRelation[];
+};
 export type PluginGraphDocument = { plugins: RawPlugin[] };
 
 export type Plugin = {

@@ -11,12 +11,12 @@ import type {
 
 export function buildGraphModel(pluginGraph: PluginGraphDocument): GraphModel {
   const plugins: Plugin[] = [];
-  for (const { plugin: id } of pluginGraph.plugins) {
+  for (const { plugin: id, label } of pluginGraph.plugins) {
     const presentation = pluginPresentation[id] ?? {};
     const group = presentation.group ?? FALLBACK_GROUP;
     plugins.push({
       id,
-      label: id.replaceAll("_", "-"),
+      label,
       short: presentation.short ?? id.slice(0, 3).toUpperCase(),
       group,
       groupLabel: pluginGroupLabel(group),
